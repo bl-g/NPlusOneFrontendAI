@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NPlusOne: Search</title>
+    <link rel="stylesheet" href="./app.css?v=41df38c62f99bc15">
+    <link rel="stylesheet" href="./exclusion-filters.css?v=41df38c62f99bc15">
+    <link rel="stylesheet" href="./product-tour.css?v=41df38c62f99bc15">
+    <style>
+        .mode-link { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; }
+        .page-sentinel td { height: 1px; padding: 0; border: 0; }
+        .operation-toggle {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            width: 100%;
+            min-width: 0;
+        }
+        .operation-toggle > span:last-child {
+            width: auto;
+            min-width: 0;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-all;
+        }
+    </style>
+<style>
+        /* This navigation belongs only to the generated GitHub Pages demo. */
+        main > header.pages-demo-header {
+            display: grid;
+            grid-template-columns: auto auto minmax(0, 1fr);
+            align-items: center;
+            column-gap: 24px;
+            row-gap: 12px;
+        }
+        .pages-demo-header .tour-header-actions { justify-self: end; }
+        .pages-faq-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            box-sizing: border-box;
+            height: 32px;
+            min-height: 32px;
+            padding: 0 12px;
+            border: 1px solid #e6b83f;
+            border-radius: 7px;
+            background: #fff3bf;
+            color: #704b00;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 20px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .pages-faq-button svg { display: block; flex: none; }
+        .pages-faq-button span { display: block; line-height: 1; }
+        .pages-faq-button:hover { background: #ffe69a; border-color: #b98512; }
+        .pages-faq-button:focus-visible { outline: 2px solid #b98512; outline-offset: 3px; }
+        @media (max-width: 760px) {
+            main > header.pages-demo-header { grid-template-columns: minmax(0, 1fr) auto; }
+            .pages-demo-header .pages-faq-button { grid-column: 2; grid-row: 1; }
+            .pages-demo-header .tour-header-actions { grid-column: 1 / -1; grid-row: 2; }
+        }
+    </style></head>
+<body>
+<main>
+    <header class="pages-demo-header">
+        <div>
+            <h1 class="brand-title"><svg class="brand-logo-mark" viewBox="-2 0 28 24" role="img" aria-label="NPlusOne" focusable="false"><rect x="-1" y="3" width="26" height="18" rx="4" fill="white" stroke="#1d4ed8" stroke-width="1.8"/><path d="M4 16V8l5 8V8" fill="none" stroke="#1d4ed8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12h4m-2-2v4M19 8h1v8" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> <span class="brand-release"><span class="beta-badge">Beta</span><span class="brand-version">v. 0.1.0-beta.4</span></span></h1>
+        </div>
+        <a class="pages-faq-button" href="https://bl-g.github.io/NPlusOne/"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to FAQ</span></a><div id="search-status" class="toolbar-icon-label" role="status"></div>
+    </header>
+
+    <section class="table-container">
+        <div class="table-toolbar">
+            <div class="filter-control">
+                <div class="segmented-control" role="group" aria-label="Filter requests">
+                    <button id="show-all" class="filter-button" type="button">
+                        All
+                        <span id="all-operation-count" class="filter-count">0</span>
+                    </button>
+                    
+                    <button id="show-n-plus-one-operations" class="filter-button filter-button-n-plus-one" type="button">
+                        N+1
+                        <span id="n-plus-one-operation-count" class="filter-count">0</span>
+                    </button>
+                </div>
+                <div class="segmented-control results-view-control" role="group" aria-label="Results view">
+                    <button id="view-table" class="filter-button" type="button" aria-pressed="true">Table</button>
+                    <button id="view-tree" class="filter-button" type="button" aria-pressed="false">Tree</button>
+                    <button id="view-bar-chart" class="filter-button" type="button" aria-pressed="false">Bar chart</button>
+                </div>
+                <div id="table-display-controls" class="segmented-control group-display-control"
+                     role="group"
+                     aria-label="Table expansion">
+                    <span class="filter-label control-group-label">Expand</span>
+                    <button id="fully-expand-groups" class="filter-button" type="button">
+                        Expand fully
+                    </button>
+                    <button id="expand-groups" class="filter-button" type="button">
+                        Expand
+                    </button>
+                    <button id="collapse-groups" class="filter-button" type="button">
+                        Collapse
+                    </button>
+                </div>
+                <div id="query-sort-controls" class="segmented-control group-display-control query-sort-control" hidden>
+                    <span class="filter-label"><span>Sort</span><span>SQLs</span></span>
+                    <div class="segmented-control" role="group" aria-label="Sort queries by">
+                        <button class="filter-button filter-button-active" type="button" data-query-sort="count"
+                                aria-pressed="true" title="Sort by SQL execution count">SQL count</button>
+                        <button class="filter-button" type="button" data-query-sort="duration"
+                                aria-pressed="false" title="Sort by total query duration">Query duration</button>
+                        <button class="filter-button" type="button" data-query-sort="time"
+                                aria-pressed="false" title="Sort by first execution date">Date</button>
+                    </div>
+                    <div id="query-sort-direction-controls" class="segmented-control" role="group" aria-label="Query sort direction">
+                        <button class="filter-button" type="button" data-query-sort-direction="asc"
+                                aria-pressed="false" title="Lowest or earliest first">ASC</button>
+                        <button class="filter-button filter-button-active" type="button" data-query-sort-direction="desc"
+                                aria-pressed="true" title="Highest or latest first">DESC</button>
+                    </div>
+                </div>
+                <div id="tree-display-controls" class="segmented-control group-display-control tree-display-control"
+                     role="group" aria-label="Tree expansion" hidden>
+                    <span class="filter-label control-group-label">Expand</span>
+                    <button id="tree-expand-full" class="filter-button" type="button" aria-pressed="false"
+                            title="Reveal every method, including intermediate calls, and full SQL">Expand full</button>
+                    <button id="tree-show-sql-paths" class="filter-button" type="button" aria-pressed="false"
+                            title="Show all paths to SQL, keeping intermediate method chains and SQL compact">Expand to SQLs</button>
+                    <div id="tree-level-control" class="filter-button tree-level-control"
+                           title="Expand the tree to this level; intermediate method chains stay compact">
+                        <button id="tree-apply-level" type="button" title="Expand to the selected level">Level</button>
+                        <input id="tree-branch-levels" type="number" min="1" step="1" value="1"
+                               inputmode="numeric" aria-label="Expand to level">
+                    </div>
+                    <button id="tree-collapse" class="filter-button" type="button" aria-pressed="false"
+                            title="Show request headers only">Collapse</button>
+                </div>
+            </div>
+            <div class="toolbar-actions search-toolbar-actions">
+                <div class="search-controls" role="group" aria-label="Search requests">
+                    <div class="search-field">
+                        <label for="start-date">From</label>
+                        <input id="start-date" type="datetime-local">
+                    </div>
+                    <div class="search-field">
+                        <label for="end-date">To</label>
+                        <input id="end-date" type="datetime-local" aria-label="Started before">
+                    </div>
+                    <button id="search" class="live-updates-button" type="button">Search</button>
+                </div>
+                <button id="load-all" class="live-updates-button" type="button">Load all</button>
+                <a class="reload-button mode-link" href="./index.html">To live mode</a>
+            </div>
+        </div>
+
+        <div id="exclusion-filters"></div>
+
+        <div id="table-scroll" class="table-scroll">
+            <table id="query-table">
+                <colgroup>
+                    <col class="server-start-column">
+                    <col class="server-operation-column">
+                    <col class="sql-count-column">
+                    <col class="sql-column">
+                    <col class="stack-trace-column">
+                </colgroup>
+                <thead>
+                <tr>
+                    <th>Request start</th>
+                    <th>Request</th>
+                    <th>SQL count</th>
+                    <th>SQL</th>
+                    <th>Stack trace</th>
+                </tr>
+                </thead>
+                <tbody id="rows">
+                <tr>
+                    <td class="empty-state" colspan="5">No search performed yet.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script>window.nplusoneStaticDemo = true; window.nplusoneHideProxyFrames = true; window.nplusoneCallRequestsTasks = false;</script>
+<script type="module" src="./search-page.js?v=41df38c62f99bc15"></script>
+</body>
+</html>
