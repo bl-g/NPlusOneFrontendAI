@@ -1,6 +1,6 @@
-import {requestText} from "./request-terminology.js?v=41df38c62f99bc15";
-import {readStoredJson, writeStoredJson} from "./browser-storage.js?v=41df38c62f99bc15";
-import {setButtonIcon} from "./toolbar-icons.js?v=41df38c62f99bc15";
+import {requestText} from "./request-terminology.js?v=899025dfcf703464";
+import {readStoredJson, writeStoredJson} from "./browser-storage.js?v=899025dfcf703464";
+import {setButtonIcon} from "./toolbar-icons.js?v=899025dfcf703464";
 
 const STORAGE_KEY = "nplusone.longest-queries.v1";
 

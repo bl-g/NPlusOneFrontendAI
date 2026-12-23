@@ -1,6 +1,6 @@
-import {readStoredJson, writeStoredJson, removeStoredValue} from "./browser-storage.js?v=41df38c62f99bc15";
-import {normalizeSourceSettings, sourceLocation, sourceUrl, importToolboxUrl} from "./source-links-model.js?v=41df38c62f99bc15";
-import {setButtonIcon} from "./toolbar-icons.js?v=41df38c62f99bc15";
+import {readStoredJson, writeStoredJson, removeStoredValue} from "./browser-storage.js?v=899025dfcf703464";
+import {normalizeSourceSettings, sourceLocation, sourceUrl, importToolboxUrl} from "./source-links-model.js?v=899025dfcf703464";
+import {setButtonIcon} from "./toolbar-icons.js?v=899025dfcf703464";
 
 const STORAGE_KEY = "nplusone.source-links.v1";
 let settings = readSettings();

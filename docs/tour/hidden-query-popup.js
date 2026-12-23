@@ -1,6 +1,6 @@
-import {formatDuration} from "./time-formatting.js?v=41df38c62f99bc15";
-import {renderHighlightedSql} from "./sql-formatting.js?v=41df38c62f99bc15";
-import {renderStackTrace} from "./stack-trace-formatting.js?v=41df38c62f99bc15";
+import {formatDuration} from "./time-formatting.js?v=899025dfcf703464";
+import {renderHighlightedSql} from "./sql-formatting.js?v=899025dfcf703464";
+import {renderStackTrace} from "./stack-trace-formatting.js?v=899025dfcf703464";
 
 let current = null;
 

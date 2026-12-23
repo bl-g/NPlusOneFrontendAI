@@ -11,12 +11,19 @@ RUN sed -i 's/\r$//' gradlew && chmod +x gradlew \
        test bootJar \
     && cp build/libs/*.jar /tmp/app.jar
 
-FROM eclipse-temurin:25-jre-jammy
+FROM eclipse-temurin:25-jre-jammy AS runtime
 LABEL org.opencontainers.image.source="https://github.com/bl-g/NPlusOneFrontendAI"
 RUN groupadd --gid 10001 nplusone \
     && useradd --uid 10001 --gid nplusone --no-create-home nplusone
 WORKDIR /app
-COPY --from=build --chown=nplusone:nplusone /tmp/app.jar app.jar
 USER nplusone
 EXPOSE 8082
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+
+# CI packages the JAR already built and tested by the workflow.
+FROM runtime AS prebuilt
+COPY --chown=nplusone:nplusone .docker-artifacts/*.jar app.jar
+
+# Keep the default local Docker build compiling and testing from source.
+FROM runtime AS local
+COPY --from=build --chown=nplusone:nplusone /tmp/app.jar app.jar

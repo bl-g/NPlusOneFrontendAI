@@ -1,4 +1,4 @@
-import {TOUR_ARTICLES} from './tour-article-content.js?v=41df38c62f99bc15';
+import {TOUR_ARTICLES} from './tour-article-content.js?v=899025dfcf703464';
 
 export function createTourArticle(mode, onBack) {
     const copy = TOUR_ARTICLES[mode];

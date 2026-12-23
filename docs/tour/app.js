@@ -1,38 +1,38 @@
-import {installSourceLinks} from "./source-links.js?v=41df38c62f99bc15";
-import {createRowUpsertBuffer} from "./row-upsert-buffer.js?v=41df38c62f99bc15";
-import {requestText} from "./request-terminology.js?v=41df38c62f99bc15";
-import {createQuerySortingControl} from "./query-sorting.js?v=41df38c62f99bc15";
-import {createOperationActions} from "./operation-actions.js?v=41df38c62f99bc15";
-import {installProductTour} from "./product-tour.js?v=41df38c62f99bc15";
-import {createDashboardTour, createTourRequests} from "./tour-demo.js?v=41df38c62f99bc15";
-import {createBarChart} from "./bar-chart.js?v=41df38c62f99bc15";
-import {installToolbarIcons, setButtonIcon} from "./toolbar-icons.js?v=41df38c62f99bc15";
+import {installSourceLinks} from "./source-links.js?v=899025dfcf703464";
+import {createRowUpsertBuffer} from "./row-upsert-buffer.js?v=899025dfcf703464";
+import {requestText} from "./request-terminology.js?v=899025dfcf703464";
+import {createQuerySortingControl} from "./query-sorting.js?v=899025dfcf703464";
+import {createOperationActions} from "./operation-actions.js?v=899025dfcf703464";
+import {installProductTour} from "./product-tour.js?v=899025dfcf703464";
+import {createDashboardTour, createTourRequests} from "./tour-demo.js?v=899025dfcf703464";
+import {createBarChart} from "./bar-chart.js?v=899025dfcf703464";
+import {installToolbarIcons, setButtonIcon} from "./toolbar-icons.js?v=899025dfcf703464";
 import {
     readStoredJson,
     readStoredValue,
     removeStoredValue,
     writeStoredJson,
     writeStoredValue
-} from "./browser-storage.js?v=41df38c62f99bc15";
+} from "./browser-storage.js?v=899025dfcf703464";
 import {
     formatSql,
     renderHighlightedSql
-} from "./sql-formatting.js?v=41df38c62f99bc15";
-import {formatStackTrace, renderStackTrace} from "./stack-trace-formatting.js?v=41df38c62f99bc15";
-import {createFormattingCache} from "./formatting-cache.js?v=41df38c62f99bc15";
-import {createVirtualTable} from "./virtual-table.js?v=41df38c62f99bc15";
-import {createCallTreeView} from "./call-tree.js?v=41df38c62f99bc15";
-import {sameCallQueries, sourceQueryKey} from "./call-tree-model.js?v=41df38c62f99bc15";
-import {formatTableRequestSummary as formatRequestSummary, formatTableSqlSummary as formatSqlQuerySummary, renderTimingSummary} from "./request-summary.js?v=41df38c62f99bc15";
-import {summarizeVisibleQueries, sameQueryVisibility, appendFilterIndicator} from "./query-visibility.js?v=41df38c62f99bc15";
-import {createLiveRowHighlights} from "./live-row-highlights.js?v=41df38c62f99bc15";
-import {connectToTelemetryStream} from "./telemetry-stream.js?v=41df38c62f99bc15";
-import {enableColumnResizing} from "./column-resizing.js?v=41df38c62f99bc15";
-import {createExclusionFilters} from "./exclusion-filters.js?v=41df38c62f99bc15";
+} from "./sql-formatting.js?v=899025dfcf703464";
+import {formatStackTrace, renderStackTrace} from "./stack-trace-formatting.js?v=899025dfcf703464";
+import {createFormattingCache} from "./formatting-cache.js?v=899025dfcf703464";
+import {createVirtualTable} from "./virtual-table.js?v=899025dfcf703464";
+import {createCallTreeView} from "./call-tree.js?v=899025dfcf703464";
+import {sameCallQueries, sourceQueryKey} from "./call-tree-model.js?v=899025dfcf703464";
+import {formatTableRequestSummary as formatRequestSummary, formatTableSqlSummary as formatSqlQuerySummary, renderTimingSummary} from "./request-summary.js?v=899025dfcf703464";
+import {summarizeVisibleQueries, sameQueryVisibility, appendFilterIndicator} from "./query-visibility.js?v=899025dfcf703464";
+import {createLiveRowHighlights} from "./live-row-highlights.js?v=899025dfcf703464";
+import {connectToTelemetryStream} from "./telemetry-stream.js?v=899025dfcf703464";
+import {enableColumnResizing} from "./column-resizing.js?v=899025dfcf703464";
+import {createExclusionFilters} from "./exclusion-filters.js?v=899025dfcf703464";
 import {
     sortByNewestTimestamp,
     formatDuration, formatDateTimestamp
-} from "./time-formatting.js?v=41df38c62f99bc15";
+} from "./time-formatting.js?v=899025dfcf703464";
 
 installToolbarIcons();
 

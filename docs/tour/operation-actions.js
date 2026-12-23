@@ -1,4 +1,4 @@
-import {requestText} from "./request-terminology.js?v=41df38c62f99bc15";
+import {requestText} from "./request-terminology.js?v=899025dfcf703464";
 export function createOperationActions({onSearch, onViewFilters, getSearchAction, getGroupActions = () => []}) {
     const menu = document.createElement("div");
     menu.className = "chart-popup operation-menu";

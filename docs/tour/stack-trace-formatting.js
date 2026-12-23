@@ -1,4 +1,4 @@
-import {createSourceLink} from "./source-links.js?v=41df38c62f99bc15";
+import {createSourceLink} from "./source-links.js?v=899025dfcf703464";
 
 export function formatStackTrace(stackTrace) {
     const frames = stackTrace

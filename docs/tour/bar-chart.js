@@ -1,7 +1,7 @@
-import {formatDateTimestamp} from "./time-formatting.js?v=41df38c62f99bc15";
-import {requestText} from "./request-terminology.js?v=41df38c62f99bc15";
-import {CHART_ROW_HEIGHT, validAxis, axisLayout, axisTicks, barGeometry, autoMaximum, chartWindow, sortChartItems} from "./bar-chart-model.js?v=41df38c62f99bc15";
-import {setButtonIcon} from "./toolbar-icons.js?v=41df38c62f99bc15";
+import {formatDateTimestamp} from "./time-formatting.js?v=899025dfcf703464";
+import {requestText} from "./request-terminology.js?v=899025dfcf703464";
+import {CHART_ROW_HEIGHT, validAxis, axisLayout, axisTicks, barGeometry, autoMaximum, chartWindow, sortChartItems} from "./bar-chart-model.js?v=899025dfcf703464";
+import {setButtonIcon} from "./toolbar-icons.js?v=899025dfcf703464";
 
 const countFormatter = new Intl.NumberFormat(undefined, {maximumFractionDigits: 2});
 

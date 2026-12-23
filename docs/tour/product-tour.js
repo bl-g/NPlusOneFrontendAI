@@ -1,6 +1,6 @@
-import {createTourArticle} from "./tour-articles.js?v=41df38c62f99bc15";
-import {readStoredValue, writeStoredValue} from "./browser-storage.js?v=41df38c62f99bc15";
-import {createTourRequests} from "./tour-demo.js?v=41df38c62f99bc15";
+import {createTourArticle} from "./tour-articles.js?v=899025dfcf703464";
+import {readStoredValue, writeStoredValue} from "./browser-storage.js?v=899025dfcf703464";
+import {createTourRequests} from "./tour-demo.js?v=899025dfcf703464";
 
 const TOUR_KEY = "nplusone.product-tour.v1";
 

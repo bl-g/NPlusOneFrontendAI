@@ -1,4 +1,4 @@
-import {indexQueryIdentities, hasQueryIdentity} from "./query-identity.js?v=41df38c62f99bc15";
+import {indexQueryIdentities, hasQueryIdentity} from "./query-identity.js?v=899025dfcf703464";
 // The agent's StackWalker output is innermost first. Keep the entire captured
 // frame identity, including package/module and source location, when merging.
 export function parseCallFrames(stackTrace) {

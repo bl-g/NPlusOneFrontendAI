@@ -1,4 +1,4 @@
-import {formatDuration} from "./time-formatting.js?v=41df38c62f99bc15";
+import {formatDuration} from "./time-formatting.js?v=899025dfcf703464";
 
 // Give counts and timing separate weight, with an optional presentation separator.
 export function renderTimingSummary(element, summary, timingSeparator = " · ") {

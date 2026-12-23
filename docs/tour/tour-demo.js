@@ -1,6 +1,6 @@
-import {configureDateRange} from "./date-range.js?v=41df38c62f99bc15";
-import {beginTemporaryPreferences} from "./browser-storage.js?v=41df38c62f99bc15";
-import {setButtonIcon} from "./toolbar-icons.js?v=41df38c62f99bc15";
+import {configureDateRange} from "./date-range.js?v=899025dfcf703464";
+import {beginTemporaryPreferences} from "./browser-storage.js?v=899025dfcf703464";
+import {setButtonIcon} from "./toolbar-icons.js?v=899025dfcf703464";
 
 export function createTourRequests(now = Date.now()) {
     const path = "at example.OwnerRepository.findPets(OwnerRepository.java:42)\n"

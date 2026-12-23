@@ -1,6 +1,6 @@
-import {indexQueryIdentities, hasQueryIdentity} from "./query-identity.js?v=41df38c62f99bc15";
-import {formatDuration} from "./time-formatting.js?v=41df38c62f99bc15";
-import {showHiddenQueryPopup} from "./hidden-query-popup.js?v=41df38c62f99bc15";
+import {indexQueryIdentities, hasQueryIdentity} from "./query-identity.js?v=899025dfcf703464";
+import {formatDuration} from "./time-formatting.js?v=899025dfcf703464";
+import {showHiddenQueryPopup} from "./hidden-query-popup.js?v=899025dfcf703464";
 
 export function summarizeVisibleQueries(allQueries, visibleQueries, totalQueryDurationMillis) {
     const visibleKeys = indexQueryIdentities(visibleQueries);

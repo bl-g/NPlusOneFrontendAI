@@ -2,7 +2,7 @@ plugins {
     java
     id("org.springframework.boot") version "3.5.10"
 }
-group = "com.goosb.nplusone"
+group = "io.github.bl-g.nplusone"
 repositories { mavenCentral() }
 java { toolchain { languageVersion.set(JavaLanguageVersion.of(17)) } }
 tasks.withType<JavaCompile>().configureEach {

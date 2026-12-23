@@ -57,7 +57,7 @@ export const TOUR_ARTICLES = {
                 "height": 258,
                 "plain": {
                     "type": "image",
-                    "src": "./tour-images/query_steps_a.png?v=41df38c62f99bc15",
+                    "src": "./tour-images/query_steps_a.png?v=899025dfcf703464",
                     "alt": "Query steps, buffered mode",
                     "caption": "<strong>Image a</strong>: <em>the steps of a query with buffered driver mode, simplified</em>",
                     "width": 817,
@@ -67,7 +67,7 @@ export const TOUR_ARTICLES = {
                 },
                 "measured": {
                     "type": "image",
-                    "src": "./tour-images/query_steps_b.png?v=41df38c62f99bc15",
+                    "src": "./tour-images/query_steps_b.png?v=899025dfcf703464",
                     "alt": "Statement#execute, buffered mode",
                     "caption": "<strong>Image b</strong>: <em>(Prepared)Statement#execute* execution time with buffered driver mode, simplified</em>",
                     "width": 817,
@@ -81,7 +81,7 @@ export const TOUR_ARTICLES = {
                 "height": 201,
                 "plain": {
                     "type": "image",
-                    "src": "./tour-images/query_steps_c.png?v=41df38c62f99bc15",
+                    "src": "./tour-images/query_steps_c.png?v=899025dfcf703464",
                     "alt": "Query steps, cursor mode",
                     "caption": "<strong>Image c</strong>: <em>the (bottom half of) steps of a query with cursor/fetch-batch driver mode), simplified</em>",
                     "width": 627,
@@ -91,7 +91,7 @@ export const TOUR_ARTICLES = {
                 },
                 "measured": {
                     "type": "image",
-                    "src": "./tour-images/query_steps_d.png?v=41df38c62f99bc15",
+                    "src": "./tour-images/query_steps_d.png?v=899025dfcf703464",
                     "alt": "Statement#execute&*, cursor mode",
                     "caption": "<strong>Image d</strong>: <em>(Prepared)Statement#execute* execution time (bottom half) with cursor/fetch-batch driver mode, simplified</em>",
                     "width": 680,

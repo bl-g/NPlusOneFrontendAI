@@ -1,4 +1,4 @@
-import {createRequestSummaryFreezing} from "./request-summary-freezing.js?v=41df38c62f99bc15";
+import {createRequestSummaryFreezing} from "./request-summary-freezing.js?v=899025dfcf703464";
 
 // Virtualize whole groups so table row spans never cross a rendered boundary.
 export function createVirtualTable({table, scroller, body, keyOf, layoutOf, rowCountOf, weightOf = rowCountOf,
